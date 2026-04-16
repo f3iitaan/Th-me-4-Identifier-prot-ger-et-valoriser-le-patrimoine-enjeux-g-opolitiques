@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HGGSP – Patrimoine : enjeux géopolitiques</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f4f8; color: #1a1a2e; line-height: 1.7; }
+
+    header {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+    header h1 { font-size: 1.6rem; margin-bottom: 0.4rem; }
+    header p { color: #a0aec0; font-size: 0.95rem; }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 1rem 1.5rem;
+      background: #16213e;
+      justify-content: center;
+    }
+    nav button {
+      background: #0f3460;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: background 0.2s;
+    }
+    nav button:hover, nav button.active { background: #e94560; }
+
+    .container { max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+
+    section { display: none; }
+    section.active { display: block; }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      border-left: 5px solid #e94560;
+    }
+    .card h2 { font-size: 1.1rem; color: #e94560; margin-bottom: 0.8rem; }
+    .card h3 { font-size: 1rem; color: #0f3460; margin: 1rem 0 0.5rem; }
+    .card ul { padding-left: 1.2rem; }
+    .card li { margin-bottom: 0.4rem; font-size: 0.95rem; }
+    .card p { font-size: 0.95rem; margin-bottom: 0.5rem; }
+
+    .highlight { background: #fff3cd; border-radius: 6px; padding: 0.8rem 1rem; margin: 0.8rem 0; border-left: 4px solid #ffc107; font-size: 0.9rem; }
+    .def { background: #e8f4fd; border-radius: 6px; padding: 0.8rem 1rem; margin: 0.8rem 0; border-left: 4px solid #3498db; font-size: 0.9rem; }
+    .date-tag { display: inline-block; background: #e94560; color: white; border-radius: 4px; padding: 0.1rem 0.5rem; font-size: 0.8rem; margin-right: 0.3rem; }
+
+    /* Quiz */
+    .quiz-q { background: white; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .quiz-q p { font-weight: 600; margin-bottom: 1rem; }
+    .quiz-q label { display: block; padding: 0.5rem 0.8rem; border-radius: 8px; cursor: pointer; margin-bottom: 0.4rem; border: 2px solid #e2e8f0; transition: all 0.2s; }
+    .quiz-q label:hover { border-color: #0f3460; background: #f0f4f8; }
+    .quiz-q label.correct { background: #d4edda; border-color: #28a745; }
+    .quiz-q label.wrong { background: #f8d7da; border-color: #dc3545; }
+    .quiz-btn { background: #e94560; color: white; border: none; padding: 0.6rem 1.4rem; border-radius: 8px; cursor: pointer; font-size: 0.9rem; margin-top: 0.5rem; }
+    .quiz-btn:hover { background: #c0392b; }
+    .quiz-result { font-weight: 600; margin-top: 0.8rem; padding: 0.5rem; border-radius: 6px; }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before { content: ''; position: absolute; left: 0.6rem; top: 0; bottom: 0; width: 2px; background: #e94560; }
+    .tl-item { position: relative; margin-bottom: 1.2rem; }
+    .tl-item::before { content: ''; position: absolute; left: -1.55rem; top: 0.4rem; width: 12px; height: 12px; border-radius: 50%; background: #e94560; border: 2px solid white; box-shadow: 0 0 0 2px #e94560; }
+    .tl-date { font-weight: 700; color: #e94560; font-size: 0.9rem; }
+    .tl-text { font-size: 0.9rem; }
+
+    /* Fiches acteurs */
+    .acteur-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+    .acteur-card { background: white; border-radius: 10px; padding: 1.2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .acteur-card h3 { color: #0f3460; font-size: 0.95rem; margin-bottom: 0.6rem; border-bottom: 2px solid #e94560; padding-bottom: 0.3rem; }
+    .acteur-card p, .acteur-card li { font-size: 0.88rem; }
+
+    /* Score */
+    #score-box { background: linear-gradient(135deg, #0f3460, #e94560); color: white; border-radius: 12px; padding: 1.5rem; text-align: center; margin-bottom: 1.5rem; }
+    #score-box h2 { font-size: 2rem; }
+    #score-box p { font-size: 0.9rem; opacity: 0.9; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🏛️ HGGSP – Thème 4 : Identifier, protéger et valoriser le patrimoine</h1>
+  <p>Fiche de révision complète · Terminale · Version 20/20</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showSection('intro')">Introduction</button>
+  <button onclick="showSection('axe1')">Axe 1 – Usages sociaux</button>
+  <button onclick="showSection('axe2')">Axe 2 – Préservation</button>
+  <button onclick="showSection('otc')">OTC – France</button>
+  <button onclick="showSection('chronologie')">Chronologie</button>
+  <button onclick="showSection('acteurs')">Acteurs clés</button>
+  <button onclick="showSection('notions')">Notions & Vocabulaire</button>
+  <button onclick="showSection('quiz')">🎯 Quiz</button>
+</nav>
+
+<div class="container">
+
+<!-- INTRO -->
+<section id="intro" class="active">
+  <div class="card">
+    <h2>🌍 Problématique générale</h2>
+    <p>Pourquoi le patrimoine est-il au cœur d'enjeux géopolitiques ? Comment se définit-il et comment a-t-il évolué ?</p>
+    <div class="def">
+      <strong>Patrimoine</strong> : du latin <em>patrimonium</em> (héritage du père). Ensemble des biens matériels et immatériels à transmettre aux générations futures. <strong>Évolution</strong> : famille → nation → humanité.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📦 4 types de patrimoine (UNESCO)</h2>
+    <ul>
+      <li><strong>Culturel immobilier/mobilier</strong> : cathédrales, châteaux, œuvres d'art…</li>
+      <li><strong>Culturel immatériel</strong> (depuis 2003) : gastronomie française, fest-noz breton, alpinisme…</li>
+      <li><strong>Naturel</strong> (depuis 1972) : Grande Barrière de Corail, Chaîne des Puys…</li>
+      <li><strong>Documentaire</strong> : tapisserie de Bayeux, négatifs du film <em>Shoah</em>…</li>
+    </ul>
+    <div class="highlight">⚠️ En 2023 : <strong>1 199 sites inscrits</strong> au patrimoine mondial, dont une majorité européenne.</div>
+  </div>
+
+  <div class="card">
+    <h2>🔑 Critères de classement UNESCO</h2>
+    <p>Un bien doit avoir une <strong>valeur universelle exceptionnelle</strong> et satisfaire ≥ 1 des 10 critères (chef-d'œuvre du génie humain, témoignage unique d'une civilisation, beauté naturelle, etc.)</p>
+    <h3>Limites de l'UNESCO</h3>
+    <ul>
+      <li>Vision occidentale du patrimoine</li>
+      <li>Aucun moyen de sanction réel</li>
+      <li>Classement peut aggraver le surtourisme</li>
+      <li>Budget limité (~6 M$/an pour les sites en péril)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- AXE 1 -->
+<section id="axe1">
+  <div class="card">
+    <h2>📊 AXE 1 – Usages sociaux et politiques du patrimoine</h2>
+    <h3>I. Valeur économique</h3>
+    <ul>
+      <li><strong>Valeur d'existence</strong> : valeur marchande (ventes aux enchères : 33,3 Md€ en 2022)</li>
+      <li><strong>Valeur d'usage</strong> : tourisme → France = 1ère destination mondiale, 8,5% du PIB</li>
+      <li><strong>~520 000 emplois</strong> liés au patrimoine en France (Xavier Greffe, 2003)</li>
+    </ul>
+    <div class="highlight">📌 Exemple : après le classement UNESCO de la cathédrale d'Albi → <strong>+40%</strong> de fréquentation touristique dès le 1er été</div>
+
+    <h3>II. Valeur symbolique – ciment national</h3>
+    <ul>
+      <li>Patrimoine = <strong>identité nationale</strong> et cohésion sociale</li>
+      <li>Guy di Méo : engouement contemporain = refuge identitaire face à la mondialisation + besoin d'authenticité + souvenir d'un passé disparu</li>
+      <li>Transmis via l'école, les musées, les Journées du patrimoine (depuis 1984)</li>
+    </ul>
+
+    <h3>III. Valeur géopolitique – soft power</h3>
+    <ul>
+      <li>Versailles = lieu diplomatique par excellence (Kennedy 1961, G7 1982, Poutine 2017…)</li>
+      <li>Louvre Abu Dhabi = accord France-Émirats, 1 milliard d'€, rapprochement politico-économique</li>
+      <li>Gastronomie française = outil de <strong>gastrodiplomatie</strong> (Mendelson-Forman)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🏰 Jalon : Versailles – usages politiques</h2>
+    <ul>
+      <li><strong>Louis XIV (1682)</strong> : symbole du pouvoir absolu</li>
+      <li><strong>Louis-Philippe (1837)</strong> : musée "dédié à toutes les gloires de la France" → réconciliation nationale</li>
+      <li><strong>IIIe République</strong> : lieu constitutionnel, siège du Congrès (élection du Président jusqu'en 1958)</li>
+      <li><strong>Ve République</strong> : lieu diplomatique + discours présidentiels</li>
+    </ul>
+    <div class="def">Le château de Versailles illustre la "<strong>part monarchique du régime français</strong>" (Isabelle Baudino) : la République a hérité de certains symboles monarchiques.</div>
+  </div>
+
+  <div class="card">
+    <h2>🍽️ Jalon : Gastronomie française – soft power</h2>
+    <ul>
+      <li><strong>2010</strong> : inscription du repas gastronomique au PCI de l'UNESCO</li>
+      <li><strong>Diplomatie culinaire</strong> : le repas transmet un message diplomatique (plats choisis, protocole, plan de table)</li>
+      <li><strong>Gastrodiplomatie</strong> : la gastronomie sert à faire reconnaître son pays à l'étranger</li>
+      <li>Opération "Goût de France / Good France" (depuis 2015) : dîners simultanés dans les ambassades du monde entier</li>
+      <li>Risque : produits français <strong>boycottés</strong> lors de crises diplomatiques (Irak 2003, Chine 2008, Moyen-Orient 2020…)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- AXE 2 -->
+<section id="axe2">
+  <div class="card">
+    <h2>⚔️ AXE 2 – Patrimoine : la préservation entre tensions et concurrences</h2>
+    <p><strong>Problématique</strong> : Comment les politiques de préservation du patrimoine peuvent-elles provoquer des tensions entre les acteurs en mettant des usages en concurrence ?</p>
+
+    <h3>Menaces sur le patrimoine</h3>
+    <ul>
+      <li>Catastrophes naturelles (séismes Maroc 2023, inondations Libye 2023)</li>
+      <li>Catastrophes humaines (incendie Notre-Dame 2019, explosion Beyrouth 2020)</li>
+      <li>Guerres (327 sites ukrainiens endommagés depuis 2022, destruction de Palmyre par Daech)</li>
+      <li>Surtourisme et développement urbain</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🏙️ I. Préserver le patrimoine urbain – Paris</h2>
+    <ul>
+      <li>Paris = <strong>palimpseste</strong> : toutes les époques lisibles (gallo-romain → XXIe s.)</li>
+      <li>Loi 1977 : hauteur des constructions figée à Paris</li>
+      <li>Risques : <strong>muséification / vitrification</strong>, gentrification, manque de logements</li>
+    </ul>
+    <div class="highlight">🗼 Débat <strong>Tour Triangle</strong> : modernisation vs. préservation du paysage patrimonial parisien</div>
+
+    <h3>Financement du patrimoine</h3>
+    <ul>
+      <li>Budget public : ~1,1 Md€/an (État) + collectivités territoriales</li>
+      <li>Mécénat privé : ~500 M€/an (loi Aillagon 2003 : 66% déduction d'impôt)</li>
+      <li>Loto du patrimoine (depuis 2018) : 155 M€ collectés, 850 sites aidés</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🚢 II. Préserver le patrimoine touristique – Venise</h2>
+    <ul>
+      <li>Classée UNESCO en 1987, menacée par <strong>2 dangers</strong> :</li>
+      <li>① <em>Acqua alta</em> (crues) → système MOSE depuis 2003 (opérationnel en 2020)</li>
+      <li>② <strong>Surtourisme</strong> : 30 millions de visiteurs/an pour 50 000 habitants</li>
+      <li>Conséquences : perte de 15% de population résidente, économie locale menacée, menace de mise sur la liste en péril</li>
+    </ul>
+    <div class="def"><strong>Disneylandisation</strong> (Sylvie Brunel) : transformation d'un lieu en parc d'attraction pour touristes, figeant les pratiques locales.</div>
+    <div class="def"><strong>Folklorisation</strong> : déformation du patrimoine immatériel pour le rendre plus simple et commercialisable.</div>
+  </div>
+
+  <div class="card">
+    <h2>🕌 III. Préserver le patrimoine – Enjeux géopolitiques : le Mali</h2>
+    <ul>
+      <li>2012 : djihadistes détruisent <strong>14 mausolées</strong> de Tombouctou + interdisent pratiques culturelles Dogon</li>
+      <li>Raisons : idéologique (lutte contre l'idolâtrie) + géopolitique (frapper les valeurs occidentales/UNESCO)</li>
+      <li>2016 : Ahmad al-Mahdi condamné à 9 ans de prison par la CPI → <strong>1ère condamnation</strong> pour destruction de patrimoine (crime de guerre)</li>
+      <li>Reconstruction avec l'UNESCO, l'UE, la France → enjeux économiques, politiques, mémoriels</li>
+    </ul>
+
+    <h3>Destructions intentionnelles dans l'histoire</h3>
+    <ul>
+      <li>Révolution française : démolition de la Bastille, martelage de statues</li>
+      <li>Révolution culturelle chinoise (1966) : destruction des "4 vieilleries" par Mao</li>
+      <li>Daech : Palmyre (Syrie), musée de Mossoul (Irak), bouddhas de Bamiyan (Afghanistan)</li>
+      <li>Sarajevo 1992 : destruction de la bibliothèque nationale → "<strong>urbicide</strong>" (Bogdanovic)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🔧 Restaurer vs. reconstruire – Notre-Dame</h2>
+    <div class="def"><strong>Restauration</strong> : remise en état en respectant l'état primitif (objet existant).</div>
+    <div class="def"><strong>Restitution architecturale</strong> : rétablir dans son état premier ce qui a été altéré.</div>
+    <div class="def"><strong>Reconstruction</strong> : reconstruire sans référence obligatoire à l'état initial.</div>
+    <ul>
+      <li><strong>Charte de Venise (1964)</strong> : intégration harmonieuse des parties manquantes tout en se distinguant de l'original</li>
+      <li><strong>Déclaration de Dresde (1982)</strong> : encourage la reconstruction après faits de guerre</li>
+      <li>Notre-Dame (incendie avril 2019) → reconstruction à l'identique décidée (réouverture en 2024)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- OTC -->
+<section id="otc">
+  <div class="card">
+    <h2>🇫🇷 OTC – La France et le patrimoine : une exception culturelle</h2>
+
+    <h3>I. L'État central – rôle historique</h3>
+    <ul>
+      <li><span class="date-tag">1790</span> Commission des monuments (Révolution)</li>
+      <li><span class="date-tag">1830</span> Inspection générale des MH (Guizot) → Mérimée inspecteur dès 1834</li>
+      <li><span class="date-tag">1887</span> Loi : classement acquiert valeur juridique</li>
+      <li><span class="date-tag">1913</span> Loi relative aux MH : classement d'intérêt public, sans accord du propriétaire</li>
+      <li><span class="date-tag">1962</span> Loi Malraux : secteurs sauvegardés, restauration immobilière</li>
+      <li><span class="date-tag">2003</span> Loi Aillagon : réductions fiscales pour mécénat (×12 entreprises mécènes en 15 ans)</li>
+    </ul>
+    <div class="highlight">📊 En 2022 : <strong>45 648 monuments historiques</strong> (14 808 classés + 30 840 inscrits) — 46% propriétés privées, 41% communes, 4% État</div>
+
+    <h3>II. Valorisation diversifiée</h3>
+    <ul>
+      <li><strong>Rendre visible</strong> : labels (Sites patrimoniaux remarquables, Villes et Pays d'Art…), circuits touristiques</li>
+      <li><strong>Sensibiliser</strong> : Journées du patrimoine (depuis 1984), Nuit des musées (depuis 2005), Loto du patrimoine</li>
+      <li><strong>Garder vivant</strong> : réaffectation (La Villette, gare d'Orsay), nouvelles technologies (réalité augmentée, hologrammes)</li>
+    </ul>
+
+    <h3>III. Enjeux actuels</h3>
+    <ul>
+      <li><strong>Territoriaux</strong> : patrimonialisation = stratégie de développement local (ex : bassin minier Nord-Pas-de-Calais, classé UNESCO 2012)</li>
+      <li><strong>Sociaux</strong> : devoir de mémoire (Oradour-sur-Glane, Verdun), cohésion nationale</li>
+      <li><strong>Géopolitiques</strong> : soft power via gastronomie, tourisme (90 M touristes en 2019), Louvre Abu Dhabi</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>⛏️ Jalon : Bassin minier Nord-Pas-de-Calais (classé UNESCO 2012)</h2>
+    <ul>
+      <li>Ancienne friche industrielle (fermeture des mines en 1990) → patrimonialisation</li>
+      <li>Acteurs : collectivités locales + État (2009) + UNESCO (2012)</li>
+      <li>Réhabilitation des corons : logements sociaux + musée + maisons d'artistes</li>
+      <li><strong>Enjeux</strong> : économique (tourisme), social (cohésion), mémoriel (histoire ouvrière), politique (image du territoire)</li>
+    </ul>
+    <div class="def"><strong>Réhabilitation</strong> ≠ restauration ≠ rénovation : intervention préservant le caractère historique tout en ajoutant confort contemporain.</div>
+  </div>
+</section>
+
+<!-- CHRONOLOGIE -->
+<section id="chronologie">
+  <div class="card">
+    <h2>📅 Chronologie essentielle</h2>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-date">1790</div><div class="tl-text">Création de la Commission des monuments (Révolution française)</div></div>
+      <div class="tl-item"><div class="tl-date">1793</div><div class="tl-text">Ouverture du Louvre (Museum central des arts)</div></div>
+      <div class="tl-item"><div class="tl-date">1830</div><div class="tl-text">Guizot crée l'Inspection générale des MH – Mérimée inspecteur dès 1834</div></div>
+      <div class="tl-item"><div class="tl-date">1887</div><div class="tl-text">Loi : le classement acquiert une portée juridique</div></div>
+      <div class="tl-item"><div class="tl-date">1913</div><div class="tl-text">Loi fondamentale sur les monuments historiques (toujours en vigueur)</div></div>
+      <div class="tl-item"><div class="tl-date">1943</div><div class="tl-text">Périmètre de 500m autour des MH classés</div></div>
+      <div class="tl-item"><div class="tl-date">1954</div><div class="tl-text">Convention de La Haye : protection du patrimoine en temps de conflit</div></div>
+      <div class="tl-item"><div class="tl-date">1962</div><div class="tl-text">Loi Malraux : secteurs sauvegardés, restauration immobilière</div></div>
+      <div class="tl-item"><div class="tl-date">1964</div><div class="tl-text">Charte de Venise : normes internationales de restauration</div></div>
+      <div class="tl-item"><div class="tl-date">1972</div><div class="tl-text">UNESCO : liste du patrimoine mondial (naturel et culturel)</div></div>
+      <div class="tl-item"><div class="tl-date">1979</div><div class="tl-text">Versailles inscrit au patrimoine mondial de l'UNESCO</div></div>
+      <div class="tl-item"><div class="tl-date">1984</div><div class="tl-text">Journées du patrimoine créées par Jack Lang</div></div>
+      <div class="tl-item"><div class="tl-date">1996</div><div class="tl-text">Création de la Fondation du patrimoine</div></div>
+      <div class="tl-item"><div class="tl-date">2003</div><div class="tl-text">Convention UNESCO sur le patrimoine culturel immatériel + Loi Aillagon (mécénat)</div></div>
+      <div class="tl-item"><div class="tl-date">2004</div><div class="tl-text">Décentralisation : les régions prennent en charge l'inventaire du patrimoine</div></div>
+      <div class="tl-item"><div class="tl-date">2010</div><div class="tl-text">Gastronomie française inscrite au PCI de l'UNESCO</div></div>
+      <div class="tl-item"><div class="tl-date">2012</div><div class="tl-text">Destruction du patrimoine malien par les djihadistes – bassin minier Nord-Pas-de-Calais (UNESCO)</div></div>
+      <div class="tl-item"><div class="tl-date">2016</div><div class="tl-text">CPI : 1ère condamnation pour destruction de patrimoine (al-Mahdi, 9 ans)</div></div>
+      <div class="tl-item"><div class="tl-date">2018</div><div class="tl-text">Loto du patrimoine (Stéphane Bern) – 1ère édition</div></div>
+      <div class="tl-item"><div class="tl-date">2019</div><div class="tl-text">Incendie de Notre-Dame de Paris (15 avril)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTEURS -->
+<section id="acteurs">
+  <div class="card">
+    <h2>👥 Les acteurs du patrimoine</h2>
+    <div class="acteur-grid">
+      <div class="acteur-card">
+        <h3>🏛️ État français</h3>
+        <ul>
+          <li>Légifère et finance</li>
+          <li>Ministère de la Culture (années 1960)</li>
+          <li>Inspection des patrimoines</li>
+          <li>Centre des monuments nationaux</li>
+        </ul>
+      </div>
+      <div class="acteur-card">
+        <h3>🏘️ Collectivités territoriales</h3>
+        <ul>
+          <li>51% des MH leur appartiennent</li>
+          <li>Responsabilité de l'inventaire (depuis 2004)</li>
+          <li>DRAC (directions régionales)</li>
+          <li>Manque de moyens financiers</li>
+        </ul>
+      </div>
+      <div class="acteur-card">
+        <h3>🌍 UNESCO / ONU</h3>
+        <ul>
+          <li>Inventaire mondial (1972)</li>
+          <li>ICOMOS (culturel) / UICN (naturel)</li>
+          <li>Casques bleus de la culture (depuis 2016)</li>
+          <li>Fonds limité (~6 M$/an)</li>
+        </ul>
+      </div>
+      <div class="acteur-card">
+        <h3>🏢 Mécènes privés</h3>
+        <ul>
+          <li>Entreprises + particuliers</li>
+          <li>~500 M€/an en France</li>
+          <li>Loi Aillagon 2003 (déduction fiscale)</li>
+          <li>Risque : sponsoring / marchandisation</li>
+        </ul>
+      </div>
+      <div class="acteur-card">
+        <h3>🔬 Experts & professionnels</h3>
+        <ul>
+          <li>École des Chartes (1821)</li>
+          <li>École du Louvre (1882)</li>
+          <li>Architectes des Bâtiments de France (1946)</li>
+          <li>Historiens, archéologues, artisans d'art</li>
+        </ul>
+      </div>
+      <div class="acteur-card">
+        <h3>🤝 Associations</h3>
+        <ul>
+          <li>Réseau REMPART</li>
+          <li>Fondation du patrimoine (1996)</li>
+          <li>Association pour la réunification des marbres du Parthénon</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTIONS -->
+<section id="notions">
+  <div class="card">
+    <h2>📚 Notions et vocabulaire indispensables</h2>
+
+    <div class="def"><strong>Soft power</strong> : puissance d'influence douce d'un État (culture, attractivité, diplomatie) sans recours à la force.</div>
+    <div class="def"><strong>Patrimonialisation</strong> : processus par lequel un bien est reconnu comme patrimoine digne d'être préservé et transmis.</div>
+    <div class="def"><strong>Muséification</strong> : transformation d'un lieu en musée figé, vidé de ses habitants et fonctions ordinaires.</div>
+    <div class="def"><strong>Gentrification</strong> : embourgeoisement d'un quartier patrimonial qui chasse les populations modestes vers les périphéries.</div>
+    <div class="def"><strong>Surtourisme / Overtourisme</strong> : fréquentation touristique excessive mettant en danger le patrimoine et la qualité de vie des habitants.</div>
+    <div class="def"><strong>Disneylandisation</strong> (Sylvie Brunel) : transformation du monde en parc d'attraction pour touristes, standardisant les cultures locales.</div>
+    <div class="def"><strong>Folklorisation</strong> : déformation du PCI pour le simplifier et le commercialiser au détriment de son authenticité.</div>
+    <div class="def"><strong>Translocations patrimoniales</strong> (Bénédicte Savoy) : déplacements forcés d'œuvres patrimoniales (pillages, spoliations).</div>
+    <div class="def"><strong>Urbicide</strong> (Bogdanovic) : destruction délibérée d'une ville pour anéantir son identité culturelle, ses mémoires, son urbanité.</div>
+    <div class="def"><strong>Gastrodiplomatie</strong> : utilisation de la gastronomie pour faire reconnaître son pays à l'international.</div>
+    <div class="def"><strong>Valeur d'existence</strong> : valeur marchande intrinsèque d'un bien patrimonial.</div>
+    <div class="def"><strong>Valeur d'usage</strong> : valeur économique liée à l'utilisation du patrimoine (tourisme, usages culturels…).</div>
+    <div class="def"><strong>Inflation patrimoniale</strong> : critique de l'élargissement trop large de la notion de patrimoine, qui risque de lui faire perdre son sens.</div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Personnages clés à connaître</h2>
+    <ul>
+      <li><strong>Prosper Mérimée</strong> : 1er Inspecteur général des MH (1834), auteur d'inventaires, sauvegarde de nombreux monuments</li>
+      <li><strong>François Guizot</strong> : ministre qui crée l'Inspection des MH (1830) → patrimoine = cohésion nationale</li>
+      <li><strong>Viollet-le-Duc</strong> : architecte du XIXe s., restaurations controversées (Notre-Dame, Carcassonne, Pierrefonds)</li>
+      <li><strong>André Malraux</strong> : ministre de la Culture, loi 1962 sur les secteurs sauvegardés</li>
+      <li><strong>Bénédicte Savoy</strong> : historienne, rapport 2018 sur la restitution des œuvres africaines</li>
+      <li><strong>Stéphane Bern</strong> : mission "Patrimoine en péril" (2017), Loto du patrimoine</li>
+      <li><strong>Guy di Méo</strong> : géographe, analyse l'engouement contemporain pour le patrimoine</li>
+    </ul>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div id="score-box" style="display:none">
+    <p>Votre score final</p>
+    <h2 id="score-display">0/10</h2>
+    <p id="score-msg"></p>
+  </div>
+
+  <div id="quiz-container"></div>
+  <div style="text-align:center; margin: 1.5rem 0;">
+    <button class="quiz-btn" onclick="checkAll()">✅ Vérifier toutes mes réponses</button>
+    <button class="quiz-btn" style="background:#0f3460; margin-left:0.5rem" onclick="resetQuiz()">🔄 Recommencer</button>
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<script>
+// === Navigation ===
+function showSection(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// === Quiz Data ===
+const questions = [
+  {
+    q: "En quelle année a été promulguée la loi fondamentale sur les monuments historiques en France, encore en vigueur aujourd'hui ?",
+    options: ["1887", "1913", "1943", "1962"],
+    answer: 1
+  },
+  {
+    q: "Quel terme désigne la transformation d'un lieu patrimonial en parc d'attraction pour touristes (concept de Sylvie Brunel) ?",
+    options: ["Muséification", "Folklorisation", "Disneylandisation", "Gentrification"],
+    answer: 2
+  },
+  {
+    q: "Quelle organisation internationale a classé le bassin minier du Nord-Pas-de-Calais en 2012 ?",
+    options: ["Union Européenne", "Conseil de l'Europe", "UNESCO", "ONU"],
+    answer: 2
+  },
+  {
+    q: "La gastronomie française a été inscrite au Patrimoine Culturel Immatériel de l'UNESCO en :",
+    options: ["2003", "2007", "2010", "2015"],
+    answer: 2
+  },
+  {
+    q: "Ahmad al-Mahdi a été condamné par la CPI en 2016 pour avoir détruit le patrimoine de :",
+    options: ["Palmyre (Syrie)", "Tombouctou (Mali)", "Nimroud (Irak)", "Bamiyan (Afghanistan)"],
+    answer: 1
+  },
+  {
+    q: "Quel est le taux de déduction fiscale pour les entreprises mécènes grâce à la loi Aillagon (2003) ?",
+    options: ["40%", "50%", "60%", "66%"],
+    answer: 2
+  },
+  {
+    q: "Qui a dit « Donnez-moi de bons cuisiniers, je vous ferai de bons traités » ?",
+    options: ["Napoléon Bonaparte", "Talleyrand", "Louis XIV", "De Gaulle"],
+    answer: 1
+  },
+  {
+    q: "Quel concept désigne les déplacements forcés d'œuvres patrimoniales selon l'historienne Bénédicte Savoy ?",
+    options: ["Spoliations culturelles", "Translocations patrimoniales", "Appropriations muséales", "Pillages diplomatiques"],
+    answer: 1
+  },
+  {
+    q: "La notion de « valeur d'usage » du patrimoine désigne :",
+    options: ["Sa valeur aux enchères", "Son potentiel économique via le tourisme et les usages culturels", "Sa valeur symbolique nationale", "Son authenticité historique"],
+    answer: 1
+  },
+  {
+    q: "Quelle loi française a introduit la notion de « secteurs sauvegardés » pour les ensembles urbains ?",
+    options: ["Loi de 1913", "Loi de 1943", "Loi Malraux de 1962", "Loi de 2004"],
+    answer: 2
+  }
+];
+
+function buildQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  questions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.innerHTML = `<p>Q${i+1}. ${q.q}</p>` +
+      q.options.map((opt, j) =>
+        `<label id="lbl-${i}-${j}">
+          <input type="radio" name="q${i}" value="${j}" /> ${opt}
+        </label>`
+      ).join('') +
+      `<div class="quiz-result" id="res-${i}"></div>`;
+    container.appendChild(div);
+  });
+}
+
+function checkAll() {
+  let score = 0;
+  questions.forEach((q, i) => {
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    const resDiv = document.getElementById(`res-${i}`);
+    // reset labels
+    q.options.forEach((_, j) => {
+      const lbl = document.getElementById(`lbl-${i}-${j}`);
+      lbl.classList.remove('correct', 'wrong');
+    });
+    if (!selected) {
+      resDiv.textContent = '⚠️ Sans réponse. La bonne réponse : ' + q.options[q.answer];
+      resDiv.style.background = '#fff3cd';
+      document.getElementById(`lbl-${i}-${q.answer}`).classList.add('correct');
+      return;
+    }
+    const val = parseInt(selected.value);
+    if (val === q.answer) {
+      score++;
+      resDiv.textContent = '✅ Correct !';
+      resDiv.style.background = '#d4edda';
+      document.getElementById(`lbl-${i}-${val}`).classList.add('correct');
+    } else {
+      resDiv.textContent = '❌ Incorrect. Bonne réponse : ' + q.options[q.answer];
+      resDiv.style.background = '#f8d7da';
+      document.getElementById(`lbl-${i}-${val}`).classList.add('wrong');
+      document.getElementById(`lbl-${i}-${q.answer}`).classList.add('correct');
+    }
+  });
+
+  const box = document.getElementById('score-box');
+  box.style.display = 'block';
+  document.getElementById('score-display').textContent = score + '/10';
+  const msgs = ['Continue à réviser !', 'Pas mal, mais encore des lacunes.', 'Très bien !', 'Excellent ! Tu vises le 20/20 👏'];
+  document.getElementById('score-msg').textContent = score <= 4 ? msgs[0] : score <= 6 ? msgs[1] : score <= 8 ? msgs[2] : msgs[3];
+  box.scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetQuiz() {
+  document.getElementById('score-box').style.display = 'none';
+  buildQuiz();
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
